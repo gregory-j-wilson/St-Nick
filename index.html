@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>St. Nick Radio</title>
+<meta name="claude:search" content="An old-fashioned Christmas Eve radio that plays true good news stories read aloud, with classical Christmas music between them, for people out making deliveries. Press play once and it loops; turn the dial, skip, or tick off the delivery list of stories. Looks like a wooden wireless on a snowy rooftop with St. Nicholas passing the moon. Also a podcast player or web radio.">
+<meta name="description" content="True good news and classical Christmas music for people out delivering on Christmas Eve.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2436">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Alegreya:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg id="scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="St. Nicholas and his sleigh crossing the moon above snowy rooftops">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2436"/><stop offset="1" stop-color="#2c6678"/></linearGradient>
+<linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8df"/><stop offset="1" stop-color="#f3d99a"/></linearGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<circle cx="400" cy="158" r="112" fill="url(#moon)"/><g fill="#e9cb86" opacity=".55"><circle cx="352" cy="112" r="17"/><circle cx="452" cy="210" r="22"/><circle cx="446" cy="100" r="9"/></g>
+<g id="sleigh">
+<g fill="none" stroke="#3a1420" stroke-width="2"><path d="M383 158Q440 142 556 120"/><path d="M383 168Q440 156 556 128"/></g>
+<g id="deer"></g>
+<path d="M286 150Q292 186 330 186H372Q392 184 392 152Q380 166 362 162Q340 158 334 134Q326 122 306 126Q284 130 286 150Z" fill="#b3202e"/>
+<path d="M286 150Q292 186 330 186H372Q386 185 390 170Q340 182 286 150Z" fill="#7d1421"/>
+<path d="M288 202H378Q402 202 404 184M312 186V202M362 186V202" fill="none" stroke="#e2b04a" stroke-width="5" stroke-linecap="round"/>
+<path d="M288 132Q276 96 306 92Q330 92 330 130Z" fill="#8a5a33"/><path d="M296 96L318 94" stroke="#e2b04a" stroke-width="5"/>
+<path d="M330 152Q328 112 350 108Q374 110 374 158Z" fill="#c92a37"/><path d="M350 118L380 138L374 146L346 132Z" fill="#c92a37"/><circle cx="380" cy="142" r="5" fill="#f3e6cf"/>
+<circle cx="353" cy="98" r="11" fill="#eab893"/><path d="M343 100Q352 130 366 118Q370 106 364 101Q354 108 343 100Z" fill="#fffaf0"/>
+<path d="M341 94Q340 66 353 54Q366 66 365 94Z" fill="#c92a37"/><path d="M353 60V90M346 76H360" stroke="#e2b04a" stroke-width="3.5"/><path d="M340 95H366" stroke="#e2b04a" stroke-width="5"/>
+</g>
+<g id="town"></g>
+<g id="snow" fill="#fff"></g>
+</svg>
+</header>
+<main>
+<section class="set" aria-label="Radio">
+<div class="grille"><h1>St. Nick Radio</h1></div>
+<div class="glass">
+<p id="where">Christmas Eve programme</p>
+<p id="now">Good news for the road</p>
+<div id="dial"><div id="marks"></div><div id="needle"></div>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Turn the dial through the programme"></div>
+<p class="row"><span id="time">0:00</span><span id="left"></span></p>
+</div>
+<div class="keys"><button id="prev">Back</button><button id="play" disabled>Warming up</button><button id="next">Next</button></div>
+<p id="msg" role="status">Loading the programme.</p>
+</section>
+<section class="list">
+<h2>Tonight's deliveries</h2>
+<p id="count"></p>
+<ol id="stops"></ol>
+<footer>
+<p>True stories retold from Good News Network and Sunny Skyz. Each one links to the full report. The voices are computer-generated.</p>
+<p>Music: Corelli's Christmas Concerto and traditional carols, played from free scores by the Mutopia Project.</p>
+</footer>
+</section>
+</main>
+<script src="programme.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

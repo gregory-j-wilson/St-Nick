@@ -1,0 +1,60 @@
+:root {
+  color-scheme: dark;
+  --night: #0d2436;
+  --wood: #6b2f1c;
+  --wood-dark: #431a10;
+  --brass: #e2b04a;
+  --glow: #ffd98a;
+  --red: #b3202e;
+  --paper: #f7ead0;
+  --ink: #35170f;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--night); color: var(--paper); font: 18px/1.5 Alegreya, Georgia, serif; overflow-x: clip; }
+h1, h2 { font-family: Limelight, Georgia, serif; font-weight: 400; margin: 0; }
+#scene { display: block; width: 100%; height: clamp(210px, 52vw, 70vh); }
+main { background: #f4f6f4; padding: 0 16px 48px; }
+.set { max-width: 620px; margin: auto; transform: translateY(-26px); padding: 14px 14px 12px; border-radius: 90px 90px 18px 18px;
+  background: repeating-linear-gradient(91deg, #0000 0 9px, #0002 9px 10px, #0000 10px 23px), linear-gradient(var(--wood), var(--wood-dark)); box-shadow: inset 0 0 0 4px #8f4a2b, 0 12px 0 #d5dfe0; }
+.grille { display: grid; place-items: center; height: 104px; border-radius: 78px 78px 8px 8px; background: repeating-linear-gradient(90deg, #2b0f08 0 5px, #93683a 5px 11px); }
+h1 { font-size: clamp(27px, 8vw, 40px); line-height: 1.1; color: var(--glow); background: var(--wood-dark); padding: 6px 20px 8px; border-radius: 8px; box-shadow: 0 0 0 3px var(--brass); }
+.glass { margin-top: 12px; padding: 12px 16px 6px; border-radius: 10px; color: var(--ink); background: radial-gradient(ellipse at 50% 30%, #ffe9b4, #eec068); box-shadow: 0 0 0 4px var(--brass), 0 0 0 7px #2b0f08; }
+.glass p { margin: 0; }
+#now { font-size: clamp(25px, 6.6vw, 34px); font-weight: 700; line-height: 1.1; min-height: 2.2em; }
+#dial { position: relative; height: 56px; margin-top: 4px; border-bottom: 2px solid var(--ink); }
+#marks i { position: absolute; bottom: 0; width: 2px; height: 20px; background: var(--ink); }
+#marks i.music { height: 32px; width: 4px; background: var(--red); }
+#needle { position: absolute; top: 4px; bottom: -4px; width: 4px; margin-left: -2px; background: var(--red); border-radius: 2px; }
+#seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#dial:focus-within { outline: 3px solid var(--red); outline-offset: 4px; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.keys { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; margin-top: 18px; }
+button { font: 700 20px Alegreya, Georgia, serif; min-height: 84px; border: 0; border-radius: 12px; cursor: pointer; color: var(--ink); background: linear-gradient(#fff3d6, #dcbf8b); box-shadow: 0 5px 0 #2b0f08; }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 #2b0f08; }
+#play { color: #fff; background: linear-gradient(#cf3040, #97182a); font-size: 27px; }
+#play:disabled { font-size: 21px; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+#msg { margin: 14px 6px 0; font-size: 17px; }
+.list { max-width: 620px; margin: 10px auto 0; padding: 26px 18px 12px; background: var(--paper); color: var(--ink); border-radius: 4px; box-shadow: 0 0 0 1px #d9c49a; }
+h2 { font-size: 30px; line-height: 1.1; color: #97182a; }
+#count { margin: 4px 0 10px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { border-top: 1px solid #d9c49a; }
+.stop { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; }
+.box { width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 4px; }
+.done .box { background: var(--red); border-color: var(--red); }
+.done .box::after { content: ""; display: block; width: 7px; height: 13px; margin: 2px 0 0 7px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.stop b { display: block; font-size: 20px; line-height: 1.2; }
+.on b { color: #97182a; }
+.stop button { min-height: 48px; padding: 0 16px; font-size: 17px; box-shadow: 0 3px 0 #a88a55; }
+.music .box { border-radius: 50%; }
+details { margin: 0 0 12px 40px; }
+summary { cursor: pointer; min-height: 44px; padding: 8px 0; color: #97182a; }
+details p { margin: 0 0 10px; }
+a { color: #97182a; }
+footer { border-top: 1px solid #d9c49a; padding-top: 12px; font-size: 16px; }
+#needle, #scene { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .playing #sleigh { animation: ride 5s ease-in-out infinite alternate; }
+  @keyframes ride { from { transform: translate(-14px, 6px); } to { transform: translate(14px, -6px); } }
+}

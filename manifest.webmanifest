@@ -1,0 +1,13 @@
+{
+  "name": "St. Nick Radio",
+  "short_name": "St. Nick Radio",
+  "description": "True good news and classical Christmas music for people out delivering on Christmas Eve.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d2436",
+  "theme_color": "#0d2436",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
