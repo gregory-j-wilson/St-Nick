@@ -1,4 +1,4 @@
-"""Mix voices and music into one old-radio programme: ../programme.mp3 and app/programme.js"""
+"""Mix voices and music into one old-radio programme: ../programme.mp3 and ../programme.js"""
 import numpy as np,soundfile as sf,json,subprocess,os
 from stories import *
 SR=44100
